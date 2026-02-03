@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+  <meta charset="UTF-8">
+  <title>UserApp - Λίστα Χρηστών</title>
+  <link rel="stylesheet" href="/css/view.css">
+</head>
+<body>
+
+<nav>
+  <b class="logo">UserApp</b>
+  <span class="nav-divider">|</span>
+  <a href="/home.html" class="nav-link">Αρχική</a>
+  <span class="nav-divider">|</span>
+  <a href="/register.html" class="nav-link">Νέα Εγγραφή</a>
+</nav>
+
+<div class="table-container-main">
+  <h1 style="color: white; text-shadow: 2px 2px 4px rgba(0,0,0,0.8);">Διαχείριση Χρηστών</h1>
+
+  <div id="listView" class="table-container">
+    <table id="usersTable">
+      <thead>
+      <tr>
+        <th>Όνομα</th>
+        <th>Επώνυμο</th>
+        <th style="text-align:center;">Ενέργεια</th>
+      </tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+  </div>
+
+  <div id="detailView" class="detail-container" style="display:none;">
+    <div class="card">
+      <h2>Λεπτομέρειες Χρήστη</h2>
+      <div id="userDetailsContent">
+      </div>
+      <div class="detail-actions">
+        <button id="btnBack" class="btn-back">Πίσω στη λίστα</button>
+        <button id="btnUpdateDetail" style="background: #f39c12; color: white; border: none; padding: 10px 20px; border-radius: 5px; cursor: pointer;">Update</button>
+        <button id="btnDeleteDetail" class="btn-delete">Delete</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script src="/js/script.js"></script>
+</body>
+</html>

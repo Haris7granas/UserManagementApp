@@ -1,0 +1,223 @@
+/*
+   Γενικές Ρυθμίσεις & Φόντο
+*/
+body {
+    background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)),
+                url('/images/HomeImg.jpg') no-repeat center center fixed;
+    background-size: cover;
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    color: #333;
+}
+
+/*
+   Navbar (Μενού Πλοήγησης)
+ */
+nav {
+    background-color: rgba(20, 22, 24, 0.9); /* Glassmorphism style */
+    padding: 18px 0;
+    position: fixed;
+    top: 0;
+    width: 100%;
+    z-index: 1000;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.5);
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+}
+
+.logo {
+    font-size: 1.4rem;
+    color: #007bff; /* Μπλε λογότυπο όπως στη λίστα */
+    letter-spacing: 1px;
+    margin-right: 15px;
+    font-weight: bold;
+}
+
+.nav-link {
+    color: #e0e0e0;
+    text-decoration: none;
+    margin: 0 15px;
+    font-weight: 500;
+    transition: all 0.3s ease;
+}
+
+.nav-link:hover {
+    color: #007bff;
+    text-shadow: 0 0 8px rgba(0,123,255,0.5);
+}
+
+.nav-divider{
+                color: #FFFFFF;
+}
+
+/*
+   Containers (ListView & DetailView)
+*/
+.table-container-main {
+    margin-top: 100px;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* ListView Table Style */
+.table-container {
+    background: rgba(255, 255, 255, 0.95);
+    width: 90%;
+    max-width: 900px;
+    padding: 20px;
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+}
+
+#usersTable {
+    width: 100%;
+    border-collapse: collapse;
+    background: white;
+}
+
+#usersTable th {
+    background: #007bff;
+    color: white;
+    padding: 15px;
+    text-align: left;
+}
+
+#usersTable td {
+    padding: 12px;
+    border-bottom: 1px solid #ddd;
+}
+
+/* DetailView Card Style */
+.detail-container {
+    width: 90%;
+    max-width: 600px;
+}
+
+.card {
+    background: rgba(255, 255, 255, 0.98);
+    padding: 40px;
+    border-radius: 15px;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.6);
+}
+
+.card h2 {
+    margin-top: 0;
+    color: #222;
+    border-bottom: 2px solid #007bff;
+    padding-bottom: 10px;
+}
+
+.card h3 {
+    font-size: 0.9rem;
+    color: #007bff;
+    text-transform: uppercase;
+    margin-top: 20px;
+    background: #f0f7ff;
+    padding: 5px 10px;
+    border-left: 4px solid #007bff;
+}
+
+/*
+  Form Elements & Grids (Για το Register)
+*/
+.form-group {
+    margin-bottom: 15px;
+    text-align: left;
+}
+
+.address-grid {
+    display: grid;
+    grid-template-columns: 3fr 1fr;
+    gap: 10px;
+}
+
+.city-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 10px;
+}
+
+input[type="text"], input[type="date"], select {
+    width: 100%;
+    padding: 12px;
+    margin-top: 5px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    box-sizing: border-box;
+}
+
+/*
+   Buttons
+*/
+.detail-actions {
+    margin-top: 30px;
+    display: flex;
+    gap: 10px;
+    justify-content: flex-end;
+}
+
+.btn-view-details { background: #007bff; color: white; border: none; padding: 8px 16px; border-radius: 5px; cursor: pointer; transition: 0.3s; }
+.btn-back { background: #6c757d; color: white; border: none; padding: 10px 20px; border-radius: 5px; cursor: pointer; }
+.btn-update { background: #ffc107; color: black; border: none; padding: 10px 20px; border-radius: 5px; cursor: pointer; font-weight: bold; }
+.btn-delete { background: #dc3545; color: white; border: none; padding: 10px 20px; border-radius: 5px; cursor: pointer; }
+
+.btn-view-details:hover { background: #0056b3; transform: scale(1.05); }
+.btn-back:hover { background: #5a6268; }
+.btn-delete:hover { background: #c82333; }
+
+.btn-action {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 10px 20px;
+    font-size: 14px;
+    font-weight: 600;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-decoration: none;
+    gap: 8px;
+}
+
+
+#btnBack {
+    background-color: #6c757d;
+    color: white;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+#btnBack:hover {
+    background-color: #5a6268;
+    transform: translateX(-5px); /* Μικρή κίνηση προς τα αριστερά */
+    box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+}
+
+
+#btnUpdateDetail {
+    background-color: #ffc107;
+    color: #212529;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+#btnUpdateDetail:hover {
+    background-color: #e0a800;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+}
+
+
+#btnDeleteDetail {
+    background-color: #dc3545;
+    color: white;
+}
+
+#btnDeleteDetail:hover {
+    background-color: #c82333;
+    transform: translateY(-2px);
+}

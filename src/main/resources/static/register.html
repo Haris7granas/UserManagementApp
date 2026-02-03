@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+  <meta charset="UTF-8">
+  <title>UserApp - Νέα Εγγραφή</title>
+  <link rel="stylesheet" href="/css/register.css">
+</head>
+<body>
+
+<nav class="main-nav">
+  <b class="logo">UserApp</b>
+  <span>|</span>
+  <a href="/home.html" class="nav-link">Αρχική</a>
+  <span>|</span>
+  <a href="/view-users.html" class="nav-link">Προβολή Χρηστών</a>
+</nav>
+
+<div class="hero-container large">
+  <h1>Νέα Εγγραφή</h1>
+  <p>Συμπληρώστε αναλυτικά τα στοιχεία του χρήστη:</p>
+
+  <form id="registrationForm">
+    <input type="hidden" id="userId">
+    <input type="hidden" id="homeAddressId">
+    <input type="hidden" id="workAddressId">
+    <div class="section-title">Προσωπικά Στοιχεία</div>
+    <div class="form-grid">
+      <div class="form-group">
+        <label for="firstName">Name *</label>
+        <input type="text" id="firstName" name="firstName" required>
+      </div>
+      <div class="form-group">
+        <label for="lastName">Surname *</label>
+        <input type="text" id="lastName" name="lastName" required>
+      </div>
+      <div class="form-group">
+        <label for="gender">Gender *</label>
+        <select id="gender" name="gender" required>
+          <option value="">Select...</option>
+          <option value="Male">Male</option>
+          <option value="Female">Female</option>
+          <option value="Other">Other</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label for="birthdate">Birthdate *</label>
+        <input type="date" id="birthdate" name="birthdate" required>
+      </div>
+    </div>
+
+    <div class="section-title">Home Address</div>
+    <div class="form-grid">
+      <div class="form-group">
+        <label for="homeStreet">Street</label>
+        <input type="text" id="homeStreet" placeholder="π.χ. Ερμού">
+      </div>
+      <div class="form-group">
+        <label for="homeNumber">Number</label>
+        <input type="text" id="homeNumber" placeholder="π.χ. 15">
+      </div>
+      <div class="form-group">
+        <label for="homeCity">City</label>
+        <input type="text" id="homeCity" placeholder="π.χ. Αθήνα">
+      </div>
+      <div class="form-group">
+        <label for="homeZip">Zip Code</label>
+        <input type="text" id="homeZip" placeholder="π.χ. 10563">
+      </div>
+    </div>
+
+    <div class="section-title">Work Address</div>
+    <div class="form-grid">
+      <div class="form-group">
+        <label for="workStreet">Street</label>
+        <input type="text" id="workStreet" placeholder="π.χ. Πανεπιστημίου">
+      </div>
+      <div class="form-group">
+        <label for="workNumber">Number</label>
+        <input type="text" id="workNumber" placeholder="π.χ. 20">
+      </div>
+      <div class="form-group">
+        <label for="workCity">City</label>
+        <input type="text" id="workCity" placeholder="π.χ. Αθήνα">
+      </div>
+      <div class="form-group">
+        <label for="workZip">Zip Code</label>
+        <input type="text" id="workZip" placeholder="π.χ. 10672">
+      </div>
+    </div>
+
+    <div id="successMessage" style="display: none;"></div>
+    <button type="submit" class="btn-reg">Save User</button>
+  </form>
+</div>
+
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script src="/js/script.js"></script>
+</body>
+</html>

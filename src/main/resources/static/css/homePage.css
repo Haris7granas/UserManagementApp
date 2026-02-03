@@ -1,0 +1,110 @@
+body {
+    /*Η εικόνα με ένα ελαφρύ σκοτείνιασμα */
+    background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)),
+                url('/images/HomeImg.jpg') no-repeat center center fixed;
+
+
+    background-size: cover;
+
+
+    margin: 0;
+    padding: 0;
+
+
+    font-family: 'Segoe UI', sans-serif;
+    color: white;
+}
+
+div {
+
+    background: rgba(255, 255, 255, 0.95);
+
+    /* Θολώνει ελαφρά την εικόνα από πίσω για να φαίνεται σαν γυαλί */
+    backdrop-filter: blur(5px);
+
+    /* Περιθώρια και κεντράρισμα */
+    width: 60%;          /* Το πλάτος του κουτιού */
+    margin: 100px auto;  /* 100px από πάνω, και "auto" για να έρθει στο κέντρο δεξιά-αριστερά */
+    padding: 40px;       /* Εσωτερικό κενό για να μην κολλάνε τα γράμματα στις γωνίες */
+
+    /* Στρογγυλεμένες γωνίες και σκιά για να "πετάει" από την εικόνα */
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+
+
+    text-align: center;
+}
+
+div h1 {
+    color: #333;
+    margin-bottom: 20px;
+}
+
+div p {
+    color: #666;
+    margin-bottom: 30px;
+}
+
+button {
+    padding: 12px 25px;
+    font-size: 16px;
+    font-weight: bold;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: 0.3s;
+    margin: 10px;
+}
+
+.btn-view {
+    background-color: #007bff;
+    color: white;
+}
+
+
+.btn-reg {
+    background-color: #28a745;
+    color: white;
+}
+
+button:hover {
+    transform: translateY(-3px); /* Το κουμπί "πηδάει" ελαφρώς προς τα πάνω */
+    box-shadow: 0 5px 15px rgba(0,0,0,0.3); /* Δυναμώνει η σκιά του */
+    opacity: 0.9;                /* Γίνεται ελαφρώς πιο αχνό */
+}
+
+
+nav {
+    background-color: rgba(20, 22, 24, 0.9);
+    padding: 18px 0;
+    position: fixed;
+    top: 0;
+    width: 100%;
+    z-index: 1000;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.5);
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+}
+
+.logo {
+    font-size: 1.4rem;
+    color: #007bff;
+    letter-spacing: 1px;
+    margin-right: 15px;
+    font-weight: bold;
+}
+
+.nav-link {
+    color: #e0e0e0;
+    text-decoration: none;
+    margin: 0 15px;
+    font-weight: 500;
+    transition: all 0.3s ease;
+}
+
+.nav-link:hover {
+    color: #007bff;
+    text-shadow: 0 0 8px rgba(0,123,255,0.5);
+}
