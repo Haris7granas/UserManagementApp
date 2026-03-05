@@ -5,7 +5,9 @@ $(document).ready(function() {
     // ΠΛΟΗΓΗΣΗ (Home Page Buttons)
 
     $(document).on('click', '.btn-reg', function() {
-        window.location.href = "register.html";
+        if ($(this).closest('#registrationForm').length === 0) {
+                window.location.href = "register.html";
+            }
     });
 
     $(document).on('click', '.btn-view', function() {
@@ -55,6 +57,9 @@ $(document).ready(function() {
            $('#registrationForm').on('submit', function(event) {
                event.preventDefault();
 
+               $('.error-msg').text('').hide();
+                   $('input, select').removeClass('is-invalid');
+
                const userData = {
                    // Στέλνουμε το ID (αν υπάρχει) για να γίνει Update και όχι νέα εγγραφή
                    id: userIdToEdit || null,
@@ -86,9 +91,21 @@ $(document).ready(function() {
                        alert(message);
                        window.location.href = "view-users.html";
                    },
-                   error: function(xhr) {
-                       alert("Σφάλμα συστήματος: " + xhr.status);
-                   }
+                  error: function(xhr) {
+                              // 2. ΔΙΑΧΕΙΡΙΣΗ ΛΑΘΩΝ VALIDATION (Status 400)
+                              if (xhr.status === 400) {
+                                  let errors = xhr.responseJSON; // Εδώ είναι το Map από την Java
+
+                                  $.each(errors, function(key, value) {
+                                      // Εμφανίζουμε το μήνυμα στο σωστό span (π.χ. #error-firstName)
+                                      $('#error-' + key).text(value).show();
+                                      // Κοκκινίζουμε το πλαίσιο του input
+                                      $('#' + key).addClass('is-invalid');
+                                  });
+                              } else {
+                                  alert("Σφάλμα συστήματος: " + xhr.status);
+                              }
+                          }
                });
            });
        }

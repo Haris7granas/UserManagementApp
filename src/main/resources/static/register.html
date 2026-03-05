@@ -4,6 +4,19 @@
   <meta charset="UTF-8">
   <title>UserApp - Νέα Εγγραφή</title>
   <link rel="stylesheet" href="/css/register.css">
+  <style>
+    /* Μικρό extra CSS για να φαίνονται ωραία τα λάθη */
+    .error-msg {
+      color: #ff4d4d;
+      font-size: 0.8em;
+      display: none;
+      margin-top: 4px;
+      font-weight: bold;
+    }
+    .form-group input.is-invalid, .form-group select.is-invalid {
+      border: 2px solid #ff4d4d;
+    }
+  </style>
 </head>
 <body>
 
@@ -19,32 +32,39 @@
   <h1>Νέα Εγγραφή</h1>
   <p>Συμπληρώστε αναλυτικά τα στοιχεία του χρήστη:</p>
 
-  <form id="registrationForm">
-    <input type="hidden" id="userId">
+  <form id="registrationForm" novalidate> <input type="hidden" id="userId">
     <input type="hidden" id="homeAddressId">
     <input type="hidden" id="workAddressId">
+
     <div class="section-title">Προσωπικά Στοιχεία</div>
     <div class="form-grid">
       <div class="form-group">
         <label for="firstName">Name *</label>
-        <input type="text" id="firstName" name="firstName" required>
+        <input type="text" id="firstName" name="firstName">
+        <span id="error-firstName" class="error-msg"></span>
       </div>
+
       <div class="form-group">
         <label for="lastName">Surname *</label>
-        <input type="text" id="lastName" name="lastName" required>
+        <input type="text" id="lastName" name="lastName">
+        <span id="error-lastName" class="error-msg"></span>
       </div>
+
       <div class="form-group">
         <label for="gender">Gender *</label>
-        <select id="gender" name="gender" required>
+        <select id="gender" name="gender">
           <option value="">Select...</option>
           <option value="Male">Male</option>
           <option value="Female">Female</option>
           <option value="Other">Other</option>
         </select>
+        <span id="error-gender" class="error-msg"></span>
       </div>
+
       <div class="form-group">
         <label for="birthdate">Birthdate *</label>
-        <input type="date" id="birthdate" name="birthdate" required>
+        <input type="date" id="birthdate" name="birthdate">
+        <span id="error-birthdate" class="error-msg"></span>
       </div>
     </div>
 

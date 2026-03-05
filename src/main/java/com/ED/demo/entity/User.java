@@ -1,6 +1,8 @@
 package com.ED.demo.entity;
 
 import jakarta.persistence.*;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.Size;
 
 @Entity
 @Table(name = "users")
@@ -9,9 +11,18 @@ public class User {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
+    @NotBlank(message = "Το όνομα δεν μπορεί να είναι κενό")
+    @Size(min = 4, max = 50, message = "Το όνομα πρέπει να είναι από 2 έως 50 χαρακτήρες")
     private String firstName;
+
+    @NotBlank(message = "Το επώνυμο δεν μπορεί να είναι κενό")
+    @Size(min = 4, max = 50, message = "Το επώνυμο πρέπει να είναι από 2 έως 50 χαρακτήρες")
     private String lastName;
+
+    @NotBlank(message = "Πρέπει να επιλέξετε φύλο")
     private String gender;
+
+    @NotBlank(message = "Η ημερομηνία γέννησης είναι υποχρεωτική")
     private String birthdate;
 
 
